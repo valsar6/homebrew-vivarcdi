@@ -1,6 +1,6 @@
 cask "vivarcdi" do
-  version "0.79.2"
-  sha256 "b25739fb0a8686ee2f4252247fc27974c1af9196c480db272d6fdabea0f4ec6b"
+  version "0.79.3"
+  sha256 "66459330cb93197e80aa2f4e562fd715e7f56b0cdb665d0cc28fb685bc67b10f"
 
   url "https://github.com/valsar6/VivArcDi/releases/download/v#{version}/VivArcDi-#{version}.dmg"
   name "VivArcDi"
@@ -11,14 +11,13 @@ cask "vivarcdi" do
 
   app "VivArcDi.app"
 
-  uninstall launchctl: "io.github.valsar6.vivarcdi.reapply",
-            delete:    "~/Library/LaunchAgents/io.github.valsar6.vivarcdi.reapply.plist"
-
-  zap trash: [
-    "~/Library/Application Support/VivArcDi/logs",
-    "~/Library/Application Support/VivArcDi/managed-by",
-    "~/Library/Application Support/VivArcDi/release-check.json",
-  ]
+  zap launchctl: "io.github.valsar6.vivarcdi.reapply",
+      delete:    "~/Library/LaunchAgents/io.github.valsar6.vivarcdi.reapply.plist",
+      trash:     [
+        "~/Library/Application Support/VivArcDi/logs",
+        "~/Library/Application Support/VivArcDi/managed-by",
+        "~/Library/Application Support/VivArcDi/release-check.json",
+      ]
 
   caveats <<~EOS
     The first time, macOS says it cannot verify VivArcDi, because the app is free and not notarized
@@ -29,7 +28,8 @@ cask "vivarcdi" do
     ad-hoc signed. If VivArcDi says macOS did not let it change Vivaldi, turn VivArcDi on in System
     Settings > Privacy & Security > App Management and click Try again.
 
-    Before you run brew uninstall, click Uninstall in the VivArcDi app, so that Vivaldi is restored.
-    brew uninstall removes the app and its background agent, but does not change Vivaldi.
+    Before you run brew uninstall, click Uninstall in the VivArcDi app, so that Vivaldi is restored and
+    the background agent is removed. brew uninstall removes only the app; add --zap to remove the agent
+    and the logs too.
   EOS
 end
