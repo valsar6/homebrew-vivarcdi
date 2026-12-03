@@ -1,6 +1,6 @@
 cask "vivarcdi" do
-  version "0.80.1"
-  sha256 "0f4ccc3009298bc55674c6d15c3937450fd90981c9802cd2be55ba103c74c1a1"
+  version "0.80.2"
+  sha256 "fcade8940adcf8ab9ddb53e43977d01244c51e7ee56d690c6a1464f271d93fb8"
 
   url "https://github.com/valsar6/VivArcDi/releases/download/v#{version}/VivArcDi-#{version}.dmg"
   name "VivArcDi"
@@ -15,6 +15,10 @@ cask "vivarcdi" do
     args:         ["install", "--if-installed", "--no-theme", "--quiet"],
     must_succeed: false,
   }
+
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/VivArcDi.app"], must_succeed: false
+  end
 
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/VivArcDi.app"], must_succeed: false
