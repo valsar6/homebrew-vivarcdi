@@ -1,6 +1,6 @@
 cask "vivarcdi" do
-  version "0.109.9"
-  sha256 "f67178342c67943ea1f200ce27c010c42a939a32f087c7ec58bcaf357f62622b"
+  version "0.109.11"
+  sha256 "491cf79aa003a8d1352af3afb22dbc18c77d8b98a6984753e45260957bb350f3"
 
   url "https://github.com/valsar6/VivArcDi/releases/download/v#{version}/VivArcDi-#{version}.dmg"
   name "VivArcDi"
